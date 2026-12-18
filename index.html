@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURUM XR CINEMA</title>
+<style>
+:root{--gold:#d8b56a;--gold2:#f4dfaa;--bg:#090a0d;--panel:#14161b;--muted:#9b9da5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29231a 0,#101115 42%,#07080a 100%);color:#f5f1e8;font-family:Inter,system-ui,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid #5b4828;background:#090a0dcc;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{letter-spacing:.22em;color:var(--gold2);font-weight:800}.brand small{display:block;font-size:9px;letter-spacing:.35em;color:#aaa;margin-top:4px}
+button,input{font:inherit}button{border:1px solid #a98748;background:linear-gradient(135deg,#e6ca88,#a77b35);color:#17120a;padding:10px 15px;border-radius:7px;font-weight:750;cursor:pointer}button.secondary{background:#202127;color:#eee;border-color:#555}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1200px;margin:auto;padding:26px 18px 60px}.intro{text-align:center;margin:22px auto 30px}.eyebrow{color:var(--gold);letter-spacing:.3em;font-size:11px}.intro h1{font-size:clamp(28px,5vw,54px);letter-spacing:.12em;margin:10px 0}.intro p{color:#b6b3ad;margin:0}
+.theatre{perspective:1100px;background:linear-gradient(#17181c,#08090c);border:1px solid #69532e;border-radius:18px;padding:22px 18px 28px;box-shadow:0 25px 80px #000b;overflow:hidden}
+.ceiling{height:30px;margin:-22px -18px 22px;background:linear-gradient(90deg,#100d09,#49351d,#100d09);box-shadow:0 7px 20px #000}
+.screen-wrap{width:min(76%,760px);margin:0 auto 22px;transform:rotateX(-4deg);padding:9px;background:linear-gradient(90deg,#9a7137,#f0d99e,#9a7137);border-radius:5px;box-shadow:0 0 35px #d7ad5a55}
+.screen{aspect-ratio:16/7;background:radial-gradient(ellipse,#30343e,#050609 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#d7c18e;text-align:center;position:relative}
+.screen iframe{width:100%;height:100%;border:0}.screen-label{letter-spacing:.24em;font-size:clamp(10px,2vw,17px)}.screen-label strong{display:block;font-size:clamp(20px,4vw,38px);margin-bottom:8px;color:#f6e7c2}
+.seat-zone{max-width:850px;margin:auto;transform:rotateX(8deg);padding:5px 2% 0}.row-label{font-size:10px;color:#a88a55;letter-spacing:.2em;text-align:center;margin:12px 0 5px}
+.seats{display:grid;grid-template-columns:repeat(10,minmax(17px,1fr));gap:clamp(4px,1vw,10px);max-width:790px;margin:auto}
+.seat{border:1px solid #897044;background:linear-gradient(#45413a,#211f1d);color:#e9d7ae;border-radius:7px 7px 4px 4px;aspect-ratio:1.05;min-width:0;padding:3px;font-size:clamp(8px,1.2vw,11px);box-shadow:0 4px 0 #111;cursor:pointer}
+.seat.selected{background:linear-gradient(#f2d68f,#b18138);color:#17110a;border-color:#ffe3a3}.seat.taken{background:#5a2928;color:#e7aaa5;border-color:#87413c;cursor:not-allowed}.seat:focus{outline:2px solid white}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:#bdb7a9;font-size:12px;margin:22px 0 0}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:#45413a}.dot.sel{background:#d6b46e}.dot.taken{background:#793a36}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:20px}.panel{background:#14161b;border:1px solid #39332a;border-radius:13px;padding:18px}.panel h2{font-size:15px;letter-spacing:.12em;color:var(--gold2);margin:0 0 14px}.muted{color:var(--muted);font-size:13px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input{width:100%;background:#090a0d;border:1px solid #48423a;border-radius:7px;padding:11px;color:white;margin:6px 0 10px}.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2d2c2a;font-size:13px}.admin{display:none;margin-top:18px;border-color:#9b793e}.admin.open{display:block}.notice{color:#c9b98f;font-size:12px;line-height:1.55;margin-top:12px}
+footer{text-align:center;color:#777;font-size:11px;letter-spacing:.12em;margin:28px}
+@media(max-width:720px){header{padding:14px}.grid{grid-template-columns:1fr}.theatre{padding:15px 8px 20px}.ceiling{margin:-15px -8px 17px}.screen-wrap{width:90%}.seat-zone{padding:0}.seats{gap:3px}.seat{border-radius:5px;padding:1px}.intro{margin-top:15px}}
+</style>
+</head>
+<body>
+<header><div class="brand">AURUM XR<small>LUXURY VIRTUAL CINEMA</small></div><button class="secondary" id="adminToggle">ADMIN LOGIN</button></header>
+<main>
+<section class="intro"><div class="eyebrow">AN IMMERSIVE CINEMATIC EXPERIENCE</div><h1>AURUM XR CINEMA</h1><p>Choose your seat. Enter the cinema. Experience the extraordinary.</p></section>
+<section class="theatre" aria-label="Virtual cinema auditorium">
+<div class="ceiling"></div>
+<div class="screen-wrap"><div class="screen" id="screen"><div class="screen-label"><strong> AURUM </strong>THE SHOW BEGINS HERE</div></div></div>
+<div class="seat-zone" id="seatZone"></div>
+<div class="legend"><span><i class="dot"></i>Available</span><span><i class="dot sel"></i>Your selection</span><span><i class="dot taken"></i>Unavailable</span></div>
+</section>
+<section class="grid">
+<div class="panel"><h2>YOUR CINEMA EXPERIENCE</h2>
+<div class="stat"><span>Selected seats</span><strong id="selectedCount">0</strong></div><div class="stat"><span>Seat numbers</span><strong id="selectedNames">—</strong></div>
+<div class="controls"><button id="confirm">CONFIRM SELECTION</button><button class="secondary" id="clear">CLEAR</button><button class="secondary" id="fullscreen">FULL SCREEN</button><button class="secondary" id="vr">ENTER VR</button></div>
+<p class="notice" id="message">Select any available seat to begin. Seat selection is a local demo until connected to an online database.</p></div>
+<div class="panel"><h2>NOW SHOWING</h2><p class="muted">Paste a YouTube link. If the owner blocks embedded playback, use the direct YouTube button.</p><label for="youtubeUrl" class="muted">YouTube video URL</label><input id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..."><div class="controls"><button id="loadVideo">PLAY ON CINEMA SCREEN</button><button id="openYoutube" class="secondary">OPEN IN YOUTUBE</button></div><p class="notice" id="videoHelp">Tip: use a public video that allows embedding. After loading, press Play inside the cinema screen. Some music videos, age-restricted videos and private videos cannot play in an embedded player.</p></div>
+</section>
+<section class="panel admin" id="adminPanel"><h2>ADMIN CONTROL ROOM</h2><p class="muted">Demo admin access. Change the demo PIN before any public deployment.</p>
+<label class="muted">Admin PIN (demo: 1234)</label><input id="pin" type="password" placeholder="Enter admin PIN">
+<div class="controls"><button id="login">UNLOCK ADMIN</button><button class="secondary" id="logout">LOCK</button></div>
+<div id="adminTools" style="display:none;margin-top:15px"><div class="stat"><span>Audience seats selected on this device</span><strong id="adminCount">0</strong></div>
+<label class="muted">Set seat unavailable (e.g. A1, C5)</label><input id="takenSeat" placeholder="A1"><div class="controls"><button id="markTaken">MARK UNAVAILABLE</button><button class="secondary" id="resetSeats">RESET ALL SEATS</button></div>
+<label class="muted" style="display:block;margin-top:14px">YouTube screen control</label><div class="controls"><button id="removeVideo" class="secondary">REMOVE VIDEO</button></div>
+<p class="notice">Admin controls in this starter build run only in this browser. Online multi-user seat locking, secure admin accounts and synchronized playback are Phase 2 backend features.</p></div>
+</section>
+</main><footer> AURUM XR CINEMA · PRIVATE DIGITAL AUDITORIUM </footer>
+<script>
+const zone=document.getElementById('seatZone'), selected=new Set(), taken=new Set();
+const rows=['A','B','C','D','E']; 
+rows.forEach(r=>{const lab=document.createElement('div');lab.className='row-label';lab.textContent='ROW '+r;zone.append(lab);const line=document.createElement('div');line.className='seats';for(let n=1;n<=10;n++){let id=r+n,b=document.createElement('button');b.className='seat';b.textContent=id;b.setAttribute('aria-label','Seat '+id);b.onclick=()=>toggleSeat(id);line.append(b)}zone.append(line)});
+function render(){document.querySelectorAll('.seat').forEach(b=>{let id=b.textContent;b.classList.toggle('selected',selected.has(id));b.classList.toggle('taken',taken.has(id));b.disabled=taken.has(id)});document.getElementById('selectedCount').textContent=selected.size;document.getElementById('selectedNames').textContent=[...selected].join(', ')||'—';document.getElementById('adminCount').textContent=selected.size}
+function toggleSeat(id){if(taken.has(id))return;selected.has(id)?selected.delete(id):selected.add(id);render()}
+document.getElementById('clear').onclick=()=>{selected.clear();render()};
+document.getElementById('confirm').onclick=()=>document.getElementById('message').textContent=selected.size?'Demo selection: '+[...selected].join(', ')+'. No online reservation has been made.':'Please select a seat first.';
+document.getElementById('fullscreen').onclick=()=>document.querySelector('.theatre').requestFullscreen?.();
+document.getElementById('vr').onclick=async()=>{if(!navigator.xr){alert('WebXR is not available in this browser/device. Try a compatible browser and VR headset over HTTPS.');return}try{let ok=await navigator.xr.isSessionSupported('immersive-vr');if(!ok){alert('This device/browser does not support immersive VR.');return}let s=await navigator.xr.requestSession('immersive-vr');alert('VR session started. A full stereoscopic 3D scene is planned for the WebXR phase.');s.addEventListener('end',()=>{});}catch(e){alert('Could not start VR: '+e.message)}};
+function videoId(url){
+  try{
+    let u=new URL(url), host=u.hostname.replace(/^www\./,'').toLowerCase(), id='';
+    if(host==='youtu.be') id=u.pathname.split('/').filter(Boolean)[0]||'';
+    else if(host==='youtube.com'||host==='m.youtube.com'||host==='music.youtube.com'){
+      if(u.pathname==='/watch') id=u.searchParams.get('v')||'';
+      else if(/^\/(embed|shorts|live)\//.test(u.pathname)) id=u.pathname.split('/').filter(Boolean)[1]||'';
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+  }catch(e){return null}
+}
+function loadVideo(){
+  const raw=document.getElementById('youtubeUrl').value.trim(), id=videoId(raw);
+  if(!id){alert('Please paste a valid YouTube video link (watch, youtu.be, shorts or live).');return}
+  const screen=document.getElementById('screen');
+  screen.innerHTML='<iframe title="AURUM XR CINEMA YouTube player" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.youtube.com/embed/'+encodeURIComponent(id)+'?playsinline=1&rel=0"></iframe>';
+  document.getElementById('videoHelp').textContent='Video loaded. Press the Play button inside the screen. If YouTube displays “Video unavailable” or “Playback on other websites has been disabled”, use OPEN IN YOUTUBE or choose another video.';
+}
+document.getElementById('loadVideo').onclick=loadVideo;
+document.getElementById('openYoutube').onclick=()=>{const raw=document.getElementById('youtubeUrl').value.trim(),id=videoId(raw);if(!id){alert('Please paste a valid YouTube link first.');return}window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener,noreferrer')};
+document.getElementById('removeVideo').onclick=()=>document.getElementById('screen').innerHTML='<div class="screen-label"><strong>AURUM</strong>THE SHOW BEGINS HERE</div>';
+document.getElementById('adminToggle').onclick=()=>document.getElementById('adminPanel').classList.toggle('open');
+document.getElementById('login').onclick=()=>{if(document.getElementById('pin').value==='1234'){document.getElementById('adminTools').style.display='block'}else alert('Incorrect demo PIN.')};
+document.getElementById('logout').onclick=()=>document.getElementById('adminTools').style.display='none';
+document.getElementById('markTaken').onclick=()=>{let id=document.getElementById('takenSeat').value.trim().toUpperCase();if(!/^[A-E](10|[1-9])$/.test(id)){alert('Enter a seat such as A1 or E10.');return}taken.add(id);selected.delete(id);render()};
+document.getElementById('resetSeats').onclick=()=>{taken.clear();selected.clear();render()};
+render();
+</script>
+</body></html>
